@@ -1,0 +1,191 @@
+<!-- Lưu file này thành index.html và mở bằng trình duyệt -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trang web mẫu | Tên của bạn</title>
+  <meta name="description" content="Trang web mẫu đơn giản, responsive." />
+  <style>
+    /* Reset nhẹ */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, Roboto, Arial, sans-serif;color:#111;background:#f7fafc}
+    a{color:inherit;text-decoration:none}
+    /* Header */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:linear-gradient(90deg,#0f172a,#0b1220);color:#fff;position:sticky;top:0;z-index:10}
+    .brand{font-weight:700;letter-spacing:0.3px}
+    .menu{display:flex;gap:18px}
+    .menu a{padding:8px 12px;border-radius:8px;transition:background .18s}
+    .menu a:hover{background:rgba(255,255,255,0.06)}
+    .btn-primary{background:#06b6d4;color:#04293a;padding:8px 12px;border-radius:8px;font-weight:600}
+    /* Mobile toggle */
+    .mobile-toggle{display:none;background:transparent;border:0;color:inherit;font-size:20px}
+    /* Hero */
+    .hero{display:flex;gap:24px;align-items:center;justify-content:space-between;padding:48px 24px;max-width:1200px;margin:28px auto}
+    .hero-left{flex:1}
+    .hero h1{font-size:2.2rem;margin-bottom:12px;color:#0f172a}
+    .hero p{color:#334155;margin-bottom:18px;line-height:1.6}
+    .hero .actions{display:flex;gap:12px}
+    .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(2,6,23,0.08)}
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .feature{padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbfcff);min-height:120px}
+    .feature h3{margin-bottom:8px}
+    /* Portfolio */
+    .portfolio{max-width:1200px;margin:36px auto;padding:0 24px}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{border-radius:12px;overflow:hidden;background:#fff}
+    .project img{width:100%;height:160px;object-fit:cover;display:block}
+    .project .p-body{padding:12px}
+    /* Contact */
+    .contact{max-width:800px;margin:34px auto;padding:24px}
+    .form-row{display:flex;gap:12px;margin-bottom:12px}
+    .form-row input,.form-row textarea{flex:1;padding:10px;border:1px solid #e6eef6;border-radius:8px}
+    .footer{padding:20px;text-align:center;color:#64748b}
+    /* Responsive */
+    @media (max-width:900px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .hero{flex-direction:column;align-items:flex-start}
+    }
+    @media (max-width:700px){
+      .menu{display:none;position:absolute;right:16px;top:66px;flex-direction:column;background:#071022;padding:12px;border-radius:8px}
+      .mobile-toggle{display:block}
+      .hero h1{font-size:1.6rem}
+      .grid{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">Tên của bạn</div>
+    <nav>
+      <button class="mobile-toggle" aria-expanded="false" onclick="toggleMobile()">☰</button>
+      <div class="menu" id="menu">
+        <a href="#home">Trang chủ</a>
+        <a href="#about">Giới thiệu</a>
+        <a href="#works">Dự án</a>
+        <a href="#contact">Liên hệ</a>
+        <a class="btn-primary" href="#contact">Nhắn tin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Xin chào — mình là <span style="color:#06b6d4">[Tên bạn]</span>, mình làm sản phẩm & web.</h1>
+        <p>Trang web mẫu này là một khởi điểm: cấu trúc gọn, responsive, dễ tuỳ chỉnh. Dùng nó để làm portfolio, landing page, hoặc CV online nhanh chóng.</p>
+        <div class="actions">
+          <a class="card" href="#works">Xem dự án</a>
+          <a class="card" href="#contact">Liên hệ</a>
+        </div>
+
+        <div class="card" style="margin-top:18px;">
+          <div style="font-weight:700;margin-bottom:6px">Kỹ năng chính</div>
+          <div class="grid" style="margin-top:12px">
+            <div class="feature">
+              <h3>Frontend</h3>
+              <p>HTML, CSS, JavaScript, React (tuỳ chỉnh)</p>
+            </div>
+            <div class="feature">
+              <h3>Thiết kế</h3>
+              <p>UI/UX cơ bản, Figma, prototyping</p>
+            </div>
+            <div class="feature">
+              <h3>Hosting</h3>
+              <p>GitHub Pages, Netlify, Vercel</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:0 0 320px">
+        <div class="card" style="text-align:center">
+          <img src="https://images.unsplash.com/photo-1531123414780-f88f8a5d2f9f?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="avatar" style="width:120px;height:120px;border-radius:999px;object-fit:cover;margin:8px auto;display:block">
+          <h3 style="margin-top:8px">[Tên bạn]</h3>
+          <p style="color:#475569">Web developer • Designer</p>
+          <p style="font-size:.9rem;color:#64748b">Sẵn sàng nhận việc freelance & hợp tác dài hạn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card" style="max-width:1000px;margin:18px auto;padding:24px">
+      <h2>Giới thiệu</h2>
+      <p style="margin-top:10px;color:#334155;line-height:1.6">
+        Mô tả ngắn: Bạn có thể thay đoạn văn này bằng tóm tắt kinh nghiệm, mục tiêu nghề nghiệp, hoặc mảng bạn muốn làm. Ví dụ: "Mình chuyên phát triển giao diện web responsive và tối ưu trải nghiệm người dùng. Thích hợp tác với startup và dự án cá nhân."
+      </p>
+    </section>
+
+    <section id="works" class="portfolio">
+      <h2 style="margin-bottom:12px">Dự án tiêu biểu</h2>
+      <div class="projects">
+        <div class="project">
+          <img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="project1">
+          <div class="p-body">
+            <h3>Website bán hàng</h3>
+            <p style="color:#64748b;font-size:.95rem">Landing page responsive + giỏ hàng demo.</p>
+          </div>
+        </div>
+        <div class="project">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" alt="project2">
+          <div class="p-body">
+            <h3>Portfolio cá nhân</h3>
+            <p style="color:#64748b;font-size:.95rem">Thiết kế và triển khai portfolio cho designer.</p>
+          </div>
+        </div>
+        <div class="project">
+          <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=mnop" alt="project3">
+          <div class="p-body">
+            <h3>Ứng dụng web nhỏ</h3>
+            <p style="color:#64748b;font-size:.95rem">Single Page App dùng Vanilla JS / React.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact card">
+      <h2>Liên hệ</h2>
+      <p style="color:#475569;margin-bottom:12px">Gửi tin nhắn cho mình — form này tĩnh (không gửi được) nhưng bạn có thể thêm xử lý bằng dịch vụ như Formspree, Netlify Forms hoặc backend riêng.</p>
+      <form onsubmit="alert('Form demo — thêm backend để gửi thật.');return false;">
+        <div class="form-row">
+          <input type="text" placeholder="Tên của bạn" required>
+          <input type="email" placeholder="Email" required>
+        </div>
+        <div style="margin-bottom:12px">
+          <input type="text" placeholder="Chủ đề" style="width:100%;padding:10px;border:1px solid #e6eef6;border-radius:8px" required>
+        </div>
+        <div style="margin-bottom:12px">
+          <textarea rows="6" placeholder="Nội dung" style="width:100%;"></textarea>
+        </div>
+        <div style="text-align:right">
+          <button type="submit" class="btn-primary" style="background:#06b6d4;padding:10px 14px;border-radius:8px;border:0;font-weight:700">Gửi</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="year"></span> Tên của bạn • Built with ❤️
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    function toggleMobile(){
+      const menu = document.getElementById('menu');
+      const btn = document.querySelector('.mobile-toggle');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if(window.getComputedStyle(menu).display === 'none'){
+        menu.style.display = 'flex';
+        menu.style.flexDirection = 'column';
+      } else {
+        menu.style.display = '';
+      }
+    }
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
